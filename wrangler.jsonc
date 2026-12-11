@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "contracampo-copiloto-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "vars": {
+    "AI_DAILY_LIMIT": "5000"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "contracampo-copiloto-prod",
+      "database_id": "012e6cb4-1ce8-4c9f-8fca-c3cc39d61c93",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "contracampo-copiloto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check worker/index.js && node --check dist/app.js && node --check server.mjs"
+  }
+}

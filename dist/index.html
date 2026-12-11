@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f4f8" />
+    <meta name="description" content="Contracampo Copiloto — assistência à triagem com fontes e revisão humana." />
+    <title>Contracampo Copiloto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div id="landingRoot" hidden></div>
+    <div id="authRoot" class="auth-screen" aria-live="polite"></div>
+    <div id="appRoot" hidden>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#painel" aria-label="Contracampo Copiloto, painel">
+          <img class="brand-logo" src="/assets/brand/Logotipo%20Contracampo%20Copiloto%20com%20emblema%20de%20cita%C3%A7%C3%A3o.png" alt="Contracampo Copiloto" />
+        </a>
+        <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+        <nav class="main-nav" id="mainNav">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon" data-icon="grid"></span><span>Visão geral</span><kbd>01</kbd></button>
+          <button class="nav-item" data-view="requests"><span class="nav-icon" data-icon="inbox"></span><span>Solicitações</span><b class="nav-count" id="openCount">0</b></button>
+          <button class="nav-item" data-view="knowledge"><span class="nav-icon" data-icon="book"></span><span>Conhecimento</span><kbd>KB</kbd></button>
+          <button class="nav-item" data-view="history"><span class="nav-icon" data-icon="clock"></span><span>Histórico</span></button>
+          <button class="nav-item" data-view="usage"><span class="nav-icon" data-icon="spark"></span><span>Consumo de IA</span></button>
+          <button class="nav-item" id="teamNav" data-view="team" hidden><span class="nav-icon" data-icon="users"></span><span>Equipe</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="demo-switcher">
+          <div class="switcher-caption"><span class="status-dot"></span> CONTA CONECTADA</div>
+          <button id="sideAccountButton" class="role-control" aria-label="Abrir configurações da conta">
+            <span class="avatar" id="roleAvatar">AT</span>
+            <span class="role-copy"><strong id="roleName">Atendente</strong><small id="roleHint">Revisão e triagem</small></span>
+            <span class="switch-arrows" data-icon="chevron"></span>
+          </button>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="side-mini-brand">CC <span>·</span> 01</div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><img class="brand-logo" src="/assets/brand/Logotipo%20Contracampo%20Copiloto%20com%20emblema%20de%20cita%C3%A7%C3%A3o.png" alt="Contracampo Copiloto" /></div>
+          <div class="crumb"><span>Suporte interno</span><span class="crumb-sep">/</span><strong id="pageName">Visão geral</strong></div>
+          <div class="top-actions">
+            <label class="global-search"><span data-icon="search"></span><input id="globalSearch" type="search" placeholder="Buscar solicitações" aria-label="Buscar solicitações" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button notification-button" data-view="usage" aria-label="Abrir consumo diário de IA" title="Ver consumo diário da IA"><span data-icon="spark"></span><i id="usageAlertDot" hidden></i></button>
+            <button class="top-profile" id="topAccountButton" aria-label="Abrir configurações da conta"><span class="avatar small" id="topAvatar">AT</span><span id="topRoleName">Atendente</span><span class="chevron" data-icon="chevron"></span></button>
+          </div>
+        </header>
+
+        <section id="viewHost" class="view-host" aria-live="polite"></section>
+        <footer class="app-footer"><span>Contracampo Copiloto <span class="footer-dot">·</span> ambiente de demonstração <span class="footer-dot">·</span> dados fictícios; a IA apenas sugere e a equipe decide</span><span>Desenvolvido por <strong>LMX Soluções Digitais/Segundo Almeida</strong></span></footer>
+      </main>
+    </div>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel"></nav>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
